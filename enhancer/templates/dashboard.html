@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Enhancer Dashboard</title>
+
+    <style>
+        /* Importing a modern geometric font */
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Outfit', sans-serif;
+        }
+
+        body{
+            /* Sleek dark background with a subtle grid pattern */
+            background-color: #09090b;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: #ededed;
+        }
+
+        .navbar{
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #27272a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+       .logo {
+    font-size: 28px;
+    font-weight: 800;
+    /* Gradient Text */
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;  /* YEH NAYI LINE ADD KAREIN */
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+}
+
+        .nav-links a{
+            text-decoration: none;
+            margin-left: 20px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn{
+            border: 1px solid #a855f7;
+            color: #a855f7;
+            background: transparent;
+        }
+
+        .upload-btn:hover{
+            background: #a855f7;
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+        }
+
+        .logout-btn{
+            border: 1px solid #ef4444;
+            color: #ef4444;
+            background: transparent;
+        }
+
+        .logout-btn:hover{
+            background: #ef4444;
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .container{
+            max-width:1100px;
+            margin:60px auto;
+            padding:20px;
+        }
+
+        .hero{
+            background: #18181b;
+            padding: 80px 60px;
+            border-radius: 24px;
+            border: 1px solid #27272a;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* Subtle glowing orb effect behind the hero text */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: #a855f7;
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .hero h1{
+            font-size: 48px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p{
+            font-size: 18px;
+            color: #a1a1aa;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .action-btn{
+            display: inline-block;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            color: white;
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .action-btn:hover{
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4);
+        }
+
+        .features{
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .card{
+            background: #18181b;
+            padding: 35px 30px;
+            border-radius: 18px;
+            border: 1px solid #27272a;
+            text-align: left;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover{
+            transform: translateY(-8px);
+            border-color: #a855f7;
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.1);
+        }
+
+        .card h3{
+            margin-bottom: 15px;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .card p{
+            color: #a1a1aa;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .card button{
+            margin-top: 20px;
+            background: #27272a;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .card button:hover{
+            background: #a855f7;
+            color: white;
+        }
+
+        @media(max-width:768px){
+            .navbar{
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .hero{
+                padding: 40px 20px;
+            }
+
+            .hero h1{
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">Resume Enhancer</div>
+
+        <div class="nav-links">
+            <a href="{% url 'upload_resume' %}" class="upload-btn">Upload Resume</a>
+            <a class="upload-btn">Resume Template</a>
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="hero">
+            <h1>AI Resume Enhancement Platform</h1>
+            <p>Upload, analyze, and improve your resume using smart AI-powered insights.</p>
+
+            <a href="{% url 'upload_resume' %}" class="action-btn">
+                Get Started
+            </a>
+        </div>
+
+        <div class="features">
+
+            <div class="card">
+                <h3>Upload Resume</h3>
+                <p>Upload PDF or DOCX files securely and quickly.</p>
+            </div>
+
+            <div class="card">
+                <h3>AI Analysis</h3>
+                <p>Instantly extract and evaluate your resume content.</p>
+            </div>
+
+            <div class="card">
+                <h3>Enhance Quality</h3>
+                <p>Receive smart recommendations for better job impact.</p>
+            </div>
+
+            
+
+        </div>
+
+    </div>
+
+</body>
+</html>

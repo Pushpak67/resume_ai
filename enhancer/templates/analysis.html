@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Analysis Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    color:#1e293b;
+}
+
+.container{
+    width:95%;
+    max-width:1400px;
+    margin:30px auto;
+}
+
+/* Header */
+
+.header{
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    color:white;
+    padding:30px;
+    border-radius:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.header h1{
+    font-size:34px;
+}
+
+.header p{
+    opacity:0.9;
+    margin-top:8px;
+}
+
+/* Dashboard Grid */
+
+.grid{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:350px 1fr;
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.06);
+}
+
+/* ATS Score */
+
+.score-card{
+    text-align:center;
+}
+
+.circle{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    
+}
+
+.circle-inner{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.circle-inner h2{
+    font-size:42px;
+    color:#2563eb;
+}
+
+.circle-inner span{
+    color:#64748b;
+}
+
+/* Metric Cards */
+
+.metrics{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.metric{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+
+.metric i{
+    font-size:30px;
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.metric h3{
+    color:#0f172a;
+}
+
+.metric p{
+    color:#64748b;
+}
+
+.metric-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:15px 0;
+}
+
+.metric-score{
+    font-size:18px;
+    font-weight:700;
+    color:#2563eb;
+}
+/* Summary */
+
+.summary{
+    line-height:1.8;
+    color:#475569;
+}
+
+/* Suggestions */
+
+.suggestions{
+    list-style:none;
+}
+
+.suggestions li{
+    background:#eff6ff;
+    padding:14px;
+    margin-bottom:12px;
+    border-left:5px solid #2563eb;
+    border-radius:10px;
+}
+
+/* Skills */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.skill{
+    background:#dcfce7;
+    color:#166534;
+    padding:10px 15px;
+    border-radius:30px;
+    font-weight:600;
+}
+
+/* Buttons */
+
+.actions{
+    margin-top:25px;
+}
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:12px;
+    margin-right:12px;
+    font-weight:600;
+}
+
+.primary{
+    background:#2563eb;
+    color:white;
+}
+
+.secondary{
+    background:#e2e8f0;
+    color:#0f172a;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .metrics{
+        grid-template-columns:1fr;
+    }
+
+    .header{
+        flex-direction:column;
+        text-align:center;
+        gap:15px;
+    }
+}
+
+.metric-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:22px;
+}
+
+.metric-info{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:220px;
+    font-weight:600;
+}
+
+.icon{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:18px;
+}
+
+.progress-bar{
+    flex:1;
+    height:10px;
+    background:#e2e8f0;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress{
+    height:100%;
+    border-radius:20px;
+}
+
+.score{
+    font-weight:700;
+    width:50px;
+    text-align:right;
+}
+
+/* Colors */
+
+.blue{
+    background:#2563eb;
+}
+
+.purple{
+    background:#7c3aed;
+}
+
+.green{
+    background:#16a34a;
+}
+
+.orange{
+    background:#ea580c;
+}
+
+.pink{
+    background:#db2777;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1><i class="fas fa-file-alt"></i> Resume Analysis Dashboard</h1>
+            <p>AI Powered Resume Enhancer & ATS Optimization</p>
+        </div>
+
+        <div>
+            <strong>{{ resume.file.name }}</strong>
+        </div>
+    </div>
+
+    <div class="grid">
+
+       
+
+        <div class="card score-card">
+
+            <h2>ATS Score</h2>
+
+            <br>
+
+            <div class="circle">
+                <div class="circle-inner">
+                    <p>ATS: {{ analysis.ats_score }}</p>
+                    <span>Out of 100</span>
+                </div>
+            </div>
+
+            <div class="resume review">
+                
+            </div>
+
+            <br>
+
+            <p style="color:#64748b">
+                Your resume is ATS Friendly but can be improved further.
+            </p>
+
+        </div>
+
+        <!-- Right Panel -->
+
+        <div>
+
+            <div class="metrics">
+
+                <div class="metric">
+                      <p>Skills Match</p>
+                    <i class="fas fa-code"></i>
+                    <h3>{{ analysis.skills_match }}%</h3>
+                  
+                </div>
+
+                <div class="metric">
+                    <p>Keyword Match</p> 
+                    <i class="fas fa-key"></i>
+                    <h3>{{ analysis.keyword_match }}%</h3>
+                    
+                </div>
+
+                <div class="metric">
+                    <p>Resume Quality</p> 
+                    <i class="fas fa-star"></i>
+                   <h3>{{ analysis.resume_quality }}%</h3>
+                </div>
+
+            </div>
+
+            <br>
+
+            <div class="card">
+                <h2>Professional Summary</h2>
+                <br>
+                <p class="summary">
+                    {{ analysis.summary }}
+                </p>
+            </div>
+
+            <br>
+
+
+</div>
+
+<div class="card">
+                <h2>AI Suggestions</h2>
+                <br>
+
+                <ul class="suggestions">
+
+                    {% for item in analysis.suggestions %}
+                        <li>✔ {{ item }}</li>
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+            <div class="actions">
+
+                <a href="{% url 'upload_resume' %}" class="btn primary">
+                    Upload Another Resume
+                </a>
+
+                <a href="{% url 'dashboard' %}" class="btn secondary">
+                    Back To Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
